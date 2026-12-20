@@ -2,6 +2,7 @@
 <html lang="ru">
 <head>
   <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Новогоднее печенье с предсказанием</title>
   <style>
     * { box-sizing: border-box; }
@@ -19,7 +20,7 @@
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       color: #fff6e8;
       text-align: center;
-      padding: 84px 20px 36px;
+      padding: 84px 16px 36px;
       position: relative;
       overflow-x: hidden;
     }
@@ -61,12 +62,12 @@
     .scene {
       position: relative;
       z-index: 3;
-      max-width: 460px;
+      max-width: 540px;
       width: 100%;
     }
 
     .cookie {
-      font-size: 132px;
+      font-size: clamp(165px, 44vw, 220px);
       line-height: 1;
       cursor: pointer;
       user-select: none;
@@ -82,17 +83,19 @@
     }
 
     #paper {
-      margin: 28px auto 0;
-      padding: 22px 28px;
+      margin: 26px auto 0;
+      padding: 24px 26px;
       background: #fffdf8;
       color: #3b261d;
-      border-radius: 14px;
-      border: 1px solid rgba(226, 185, 118, 0.65);
+      border-radius: 16px;
+      border: 1px solid rgba(226, 185, 118, 0.7);
       box-shadow: 0 14px 32px rgba(26, 4, 6, 0.35);
-      max-width: 420px;
-      font-size: 20px;
-      line-height: 1.48;
-      min-height: 76px;
+      max-width: 500px;
+      width: 100%;
+      font-size: clamp(22px, 5.6vw, 27px);
+      font-weight: 500;
+      line-height: 1.42;
+      min-height: 92px;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -107,8 +110,8 @@
 
     .hint {
       margin-top: 18px;
-      font-size: 14px;
-      color: rgba(255, 246, 232, 0.72);
+      font-size: clamp(15px, 4vw, 17px);
+      color: rgba(255, 246, 232, 0.78);
     }
   </style>
 </head>
@@ -183,7 +186,6 @@
         const j = Math.floor(Math.random() * (i + 1));
         [deck[i], deck[j]] = [deck[j], deck[i]];
       }
-      // Гарантируем, что первая фраза нового круга не совпадёт с последней из прошлого
       if (deck.length > 1 && deck[deck.length - 1] === lastFortune) {
         const swapIdx = Math.floor(Math.random() * (deck.length - 1));
         [deck[deck.length - 1], deck[swapIdx]] = [deck[swapIdx], deck[deck.length - 1]];

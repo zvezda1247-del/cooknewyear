@@ -2,91 +2,206 @@
 <html lang="ru">
 <head>
   <meta charset="UTF-8">
-  <title>Печенье с предсказанием</title>
+  <title>Новогоднее печенье с предсказанием</title>
   <style>
+    * { box-sizing: border-box; }
+
     body {
       margin: 0;
-      height: 100vh;
+      min-height: 100vh;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      background: linear-gradient(135deg, #fff5e6, #ffdcb3);
+      background:
+        radial-gradient(circle at 50% 18%, rgba(255, 224, 163, 0.18), transparent 45%),
+        linear-gradient(165deg, #7d1d22 0%, #5c1218 55%, #3d0b10 100%);
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      color: #4a3525;
+      color: #fff6e8;
       text-align: center;
+      padding: 84px 20px 36px;
+      position: relative;
+      overflow-x: hidden;
     }
+
+    /* Тёплая гирлянда сверху */
+    .garland {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 64px;
+      pointer-events: none;
+      z-index: 2;
+    }
+    .bulb {
+      animation: glow 2.6s ease-in-out infinite alternate;
+    }
+    .bulb:nth-child(even) { animation-delay: 0.9s; }
+    .bulb:nth-child(3n) { animation-delay: 1.7s; }
+    @keyframes glow {
+      from { opacity: 0.65; filter: drop-shadow(0 0 3px rgba(255, 217, 138, 0.4)); }
+      to   { opacity: 1;    filter: drop-shadow(0 0 8px rgba(255, 226, 160, 0.9)); }
+    }
+
+    /* Аккуратные ёлочки по бокам */
+    .tree {
+      position: fixed;
+      bottom: 18px;
+      pointer-events: none;
+      opacity: 0.85;
+      z-index: 1;
+    }
+    .tree.left { left: 24px; }
+    .tree.right { right: 24px; transform: scaleX(-1); }
+    @media (max-width: 720px) {
+      .tree { display: none; }
+    }
+
+    .scene {
+      position: relative;
+      z-index: 3;
+      max-width: 460px;
+      width: 100%;
+    }
+
     .cookie {
-      font-size: 130px;
+      font-size: 132px;
+      line-height: 1;
       cursor: pointer;
       user-select: none;
-      transition: transform 0.2s ease;
+      display: inline-block;
+      filter: drop-shadow(0 14px 24px rgba(24, 3, 5, 0.45));
+      transition: transform 0.22s ease;
     }
     .cookie:hover {
-      transform: scale(1.1) rotate(5deg);
+      transform: scale(1.08) rotate(4deg);
     }
     .cookie:active {
-      transform: scale(0.95);
+      transform: scale(0.95) rotate(-3deg);
     }
+
     #paper {
-      margin-top: 25px;
-      padding: 20px 30px;
-      background: #ffffff;
-      border-radius: 12px;
-      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
-      max-width: 400px;
+      margin: 28px auto 0;
+      padding: 22px 28px;
+      background: #fffdf8;
+      color: #3b261d;
+      border-radius: 14px;
+      border: 1px solid rgba(226, 185, 118, 0.65);
+      box-shadow: 0 14px 32px rgba(26, 4, 6, 0.35);
+      max-width: 420px;
       font-size: 20px;
-      line-height: 1.4;
-      min-height: 30px;
+      line-height: 1.48;
+      min-height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
       opacity: 0;
       transform: translateY(10px);
-      transition: opacity 0.4s ease, transform 0.4s ease;
+      transition: opacity 0.38s ease, transform 0.38s ease;
     }
     #paper.show {
       opacity: 1;
       transform: translateY(0);
     }
-    p {
-      margin-top: 20px;
+
+    .hint {
+      margin-top: 18px;
       font-size: 14px;
-      opacity: 0.7;
+      color: rgba(255, 246, 232, 0.72);
     }
   </style>
 </head>
 <body>
 
-  <div class="cookie" onclick="getFortune()" title="Нажми на меня!">🥠</div>
-  <div id="paper"></div>
-  <p>Нажми на печеньку, чтобы получить предсказание</p>
+  <!-- Гирлянда -->
+  <svg class="garland" viewBox="0 0 1200 70" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0,12 Q150,48 300,14 T600,16 T900,14 T1200,18" fill="none" stroke="#c9a56b" stroke-width="2" opacity="0.75"/>
+    <g class="bulb" transform="translate(90,26)"><circle r="6" fill="#ffe29a"/></g>
+    <g class="bulb" transform="translate(210,32)"><circle r="6" fill="#f7c59f"/></g>
+    <g class="bulb" transform="translate(330,22)"><circle r="6" fill="#ffe9b3"/></g>
+    <g class="bulb" transform="translate(450,33)"><circle r="6" fill="#e8b86d"/></g>
+    <g class="bulb" transform="translate(570,22)"><circle r="6" fill="#ffe29a"/></g>
+    <g class="bulb" transform="translate(690,32)"><circle r="6" fill="#f7c59f"/></g>
+    <g class="bulb" transform="translate(810,22)"><circle r="6" fill="#ffe9b3"/></g>
+    <g class="bulb" transform="translate(930,32)"><circle r="6" fill="#e8b86d"/></g>
+    <g class="bulb" transform="translate(1050,23)"><circle r="6" fill="#ffe29a"/></g>
+    <g class="bulb" transform="translate(1155,24)"><circle r="6" fill="#f7c59f"/></g>
+  </svg>
+
+  <!-- Ёлочки -->
+  <svg class="tree left" width="92" height="145" viewBox="0 0 92 145" aria-hidden="true">
+    <rect x="41" y="118" width="10" height="22" rx="2" fill="#5e3a28"/>
+    <polygon points="46,12 16,58 76,58" fill="#234d3b"/>
+    <polygon points="46,40 11,90 81,90" fill="#1d4232"/>
+    <polygon points="46,68 7,120 85,120" fill="#173729"/>
+    <circle cx="38" cy="52" r="3" fill="#ffe39e"/>
+    <circle cx="56" cy="76" r="3" fill="#f5c49e"/>
+    <circle cx="32" cy="102" r="3" fill="#ffe39e"/>
+    <circle cx="62" cy="108" r="3" fill="#f3d28c"/>
+  </svg>
+
+  <svg class="tree right" width="92" height="145" viewBox="0 0 92 145" aria-hidden="true">
+    <rect x="41" y="118" width="10" height="22" rx="2" fill="#5e3a28"/>
+    <polygon points="46,12 16,58 76,58" fill="#234d3b"/>
+    <polygon points="46,40 11,90 81,90" fill="#1d4232"/>
+    <polygon points="46,68 7,120 85,120" fill="#173729"/>
+    <circle cx="38" cy="52" r="3" fill="#ffe39e"/>
+    <circle cx="56" cy="76" r="3" fill="#f5c49e"/>
+    <circle cx="32" cy="102" r="3" fill="#ffe39e"/>
+    <circle cx="62" cy="108" r="3" fill="#f3d28c"/>
+  </svg>
+
+  <div class="scene">
+    <div class="cookie" onclick="getFortune()" title="Нажми на меня">🥠</div>
+    <div id="paper"></div>
+    <p class="hint">Нажми на печеньку, чтобы прочитать новогоднее пожелание</p>
+  </div>
 
   <script>
     const fortunes = [
-      "Скоро тебя ждёт приятный сюрприз.",
-      "Не бойся рискнуть — удача на твоей стороне.",
-      "Сегодня отличный день, чтобы начать что-то новое.",
-      "Человек, о котором ты думаешь, тоже думает о тебе.",
-      "Твоя улыбка откроет сегодня нужные двери.",
-      "В ближайшую неделю ты найдёшь ответ на важный вопрос.",
-      "Тебя ждёт неожиданная и очень приятная встреча.",
-      "Доверяй своей интуиции — она тебя не подведёт.",
-      "Маленький шаг сегодня приведёт к большой победе завтра.",
-      "Впереди время спокойствия, уюта и хороших новостей."
+      "В новом году в доме будет больше тёплых вечеров, когда никуда не нужно спешить.",
+      "Ждёт встреча за общим столом, после которой ещё долго будет светло на душе.",
+      "Самые добрые новости этого года придут самым простым и неожиданным образом.",
+      "Здоровья, спокойных утр и радости от маленьких повседневных дел.",
+      "Впереди время, когда близкие рядом, а заботы решаются вовремя.",
+      "Маленькое чудо случится там, где его совсем не ждали — просто будьте внимательны.",
+      "Пусть в новом году будет много поводов засмеяться всем вместе.",
+      "Хватит сил на всё задуманное и останется время на отдых.",
+      "Старые добрые традиции подарят новое чувство опоры и уюта.",
+      "Дорога в этом году окажется лёгкой, а возвращение домой — особенно радостным.",
+      "В каждом месяце найдётся свой тёплый момент, который захочется запомнить.",
+      "Пусть рядом всегда будут люди, с которыми легко помолчать и приятно поговорить."
     ];
 
-    let lastIndex = -1;
+    let deck = [];
+    let lastFortune = "";
+
+    function refillDeck() {
+      deck = fortunes.slice();
+      for (let i = deck.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [deck[i], deck[j]] = [deck[j], deck[i]];
+      }
+      // Гарантируем, что первая фраза нового круга не совпадёт с последней из прошлого
+      if (deck.length > 1 && deck[deck.length - 1] === lastFortune) {
+        const swapIdx = Math.floor(Math.random() * (deck.length - 1));
+        [deck[deck.length - 1], deck[swapIdx]] = [deck[swapIdx], deck[deck.length - 1]];
+      }
+    }
 
     function getFortune() {
+      if (deck.length === 0) {
+        refillDeck();
+      }
+      const nextFortune = deck.pop();
+      lastFortune = nextFortune;
+
       const paper = document.getElementById('paper');
       paper.classList.remove('show');
 
-      let index;
-      do {
-        index = Math.floor(Math.random() * fortunes.length);
-      } while (index === lastIndex);
-      lastIndex = index;
-
       setTimeout(() => {
-        paper.textContent = fortunes[index];
+        paper.textContent = nextFortune;
         paper.classList.add('show');
       }, 150);
     }
